@@ -1,4 +1,6 @@
-<p align="center"><img src="banner.svg" alt="Local LLM Guide: the right model for your GPU" width="100%"></p>
+<h1 align="center">Local LLM Guide</h1>
+
+<p align="center"><img src="logos.svg" alt="Logos of Qwen, Meta, DeepSeek, Gemma, gpt-oss, Mistral, Nemotron, GLM, Kimi, MiMo, Granite and Phi" width="100%"></p>
 
 <p align="center">Open-weight AI models you can run on your own computer, with what each one is best for, the GPU it fits, and where to download it.</p>
 
@@ -321,3 +323,5 @@ Open weights does not always mean open source. Apache 2.0 and MIT are permissive
 ## Contributing
 
 Open an issue or pull request with the official model link, license, download size and what the model is best for.
+
+<sub>Logos come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They are trademarks of their owners, who do not endorse this guide.</sub>
