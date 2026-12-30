@@ -4,7 +4,7 @@
 
 <p align="center">Open-weight AI models you can run on your own computer, with what each one is best for, the GPU it fits, and where to download it.</p>
 
-<p align="center"><b><a href="#pick-by-gpu">Pick by GPU</a></b> · <a href="#coding">Coding</a> · <a href="#chat-and-general-use">Chat and general use</a> · <a href="#agents-and-tool-use">Agents and tool use</a> · <a href="#reasoning-and-math">Reasoning and math</a> · <a href="#vision">Vision</a> · <a href="#ocr-and-documents">OCR and documents</a> · <a href="#small-devices">Small devices</a> · <a href="#translation">Translation</a> · <a href="#rag-and-embeddings">RAG and embeddings</a> · <a href="#speech">Speech</a> · <a href="#medical-research">Medical research</a> · <a href="#open-research">Open research</a> · <a href="#uncensored-models">Uncensored</a> · <a href="#how-to-run-a-model">How to run</a> · <a href="#server-class-models">Server-class</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#tools-to-run-them">Tools</a></p>
+<p align="center"><b><a href="#pick-by-gpu">Pick by GPU</a></b> · <a href="#coding">Coding</a> · <a href="#chat-and-general-use">Chat and general use</a> · <a href="#agents-and-tool-use">Agents and tool use</a> · <a href="#reasoning-and-math">Reasoning and math</a> · <a href="#vision">Vision</a> · <a href="#ocr-and-documents">OCR and documents</a> · <a href="#small-devices">Small devices</a> · <a href="#translation">Translation</a> · <a href="#rag-and-embeddings">RAG and embeddings</a> · <a href="#speech">Speech</a> · <a href="#medical-research">Medical research</a> · <a href="#open-research">Open research</a> · <a href="#uncensored-models">Uncensored</a> · <a href="#server-class-models">Server-class</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#tools-to-run-them">Tools</a> · <a href="#how-to-run-a-model">How to run</a></p>
 
 <p align="center"><sub>Last checked: 2026-12-30</sub></p>
 
@@ -29,116 +29,6 @@ Find your GPU memory, pick a model, then follow [How to run a model](#how-to-run
 **How the GPU fit works:** it is an estimate from the download size, plus some room for context. Long contexts need more memory. A smaller GPU can still run many of these in Ollama, LM Studio, Jan, llama.cpp or KoboldCpp, but part of the model moves to the CPU and it gets slower. AMD cards with the same memory also work where your tool supports them. On a Mac, use unified memory and leave some for macOS.
 
 **About the downloads:** links go to the Ollama library or to the model maker's own Hugging Face page. The one exception is [Uncensored models](#uncensored-models), which come from community uploaders. Sizes are for the Ollama version when there is one, and for the Hugging Face files otherwise. For model families, the Hugging Face link opens one size. The maker's page lists the rest.
-
-## How to run a model
-
-Choose one app. You do not need all of them.
-
-| App | Choose it if | Works on |
-| --- | --- | --- |
-| [LM Studio](#lm-studio) | You want a normal app with buttons | Windows, macOS, Linux |
-| [Jan](#jan) | You want an open-source app | Windows, macOS, Linux |
-| [Ollama](#ollama) | You want one short command | Windows, macOS, Linux |
-| [llama.cpp](#llamacpp) | You want full control | Windows, macOS, Linux |
-| [KoboldCpp](#koboldcpp) | You want one file and no installation | Windows, macOS, Linux |
-| [MLX LM](#mlx-lm) | You have a Mac with Apple Silicon | macOS |
-| [vLLM](#vllm) | You serve many users from a GPU server | Linux |
-
-**File types:** LM Studio, Jan, llama.cpp and KoboldCpp use **GGUF** files. If a model's Hugging Face page has no GGUF file, look for a separate GGUF page from the same maker. Very new models may need the latest version of your app.
-
-### LM Studio
-
-1. Download it from [lmstudio.ai/download](https://lmstudio.ai/download) and install it.
-2. Open the **Discover** tab and search for a model, for example `gemma 4 12b`.
-3. Download a version smaller than your GPU memory.
-4. Open the **Chat** tab, select the model in the model loader, and start chatting.
-
-### Jan
-
-1. Download it from [jan.ai/download](https://jan.ai/download) and install it.
-2. Open Jan. It downloads a default model on first launch.
-3. For another model, open **Hub** in the left sidebar, search, and click **Download**.
-4. Select the model in the chat's model selector and start chatting.
-
-### Ollama
-
-1. Download it from [ollama.com/download](https://ollama.com/download) and install it.
-2. Open a terminal.
-3. Run a model. The first run downloads it:
-
-   ```shell
-   ollama run gemma4:12b
-   ```
-
-4. Type your message. Type `/bye` to exit.
-
-For another model, open its Ollama link in this guide and use the name shown there.
-
-### llama.cpp
-
-1. Install it.
-
-   Windows:
-
-   ```shell
-   winget install llama.cpp
-   ```
-
-   macOS or Linux, with Homebrew:
-
-   ```shell
-   brew install llama.cpp
-   ```
-
-2. Open a new terminal and start a model. This one is a 7 GB file from Google:
-
-   ```shell
-   llama-server -hf google/gemma-4-12B-it-qat-q4_0-gguf
-   ```
-
-3. Open the address shown in the terminal and start chatting. The current default is `http://localhost:9931`.
-
-### KoboldCpp
-
-1. Download the file for your system from the [official releases page](https://github.com/LostRuins/koboldcpp/releases/latest). On Windows, choose `koboldcpp.exe`, or `koboldcpp-nocuda.exe` if you do not have an NVIDIA GPU.
-2. Download a GGUF model, for example [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/tree/main).
-3. Open KoboldCpp, select the model in **GGUF Text Model**, and launch.
-4. Open `http://localhost:5001` in your browser.
-
-Use only the GitHub page above. The KoboldCpp project warns that `koboldcpp.com` and `koboldcpp.cc` are fake sites.
-
-### MLX LM
-
-1. Install Python, then run:
-
-   ```shell
-   pip install mlx-lm
-   ```
-
-2. Start a chat. This model is a 4.6 GB community conversion of Qwen3 8B:
-
-   ```shell
-   mlx_lm.chat --model mlx-community/Qwen3-8B-4bit
-   ```
-
-### vLLM
-
-1. On Linux with an NVIDIA GPU, install [uv](https://docs.astral.sh/uv/).
-2. Create an environment and install vLLM:
-
-   ```shell
-   uv venv --python 3.12 --seed
-   source .venv/bin/activate
-   uv pip install vllm --torch-backend=auto
-   ```
-
-3. Start the server:
-
-   ```shell
-   vllm serve openai/gpt-oss-20b
-   ```
-
-4. Connect your app to the OpenAI-compatible API at `http://localhost:8000/v1`.
 
 ## Coding
 
@@ -364,5 +254,117 @@ Open weights does not always mean open source. Apache 2.0 and MIT are permissive
 ## Contributing
 
 Open an issue or pull request with the official model link, license, download size and what the model is best for.
+
+## How to run a model
+
+Choose one app. You do not need all of them.
+
+| App | Choose it if | Works on |
+| --- | --- | --- |
+| [LM Studio](#lm-studio) | You want a normal app with buttons | Windows, macOS, Linux |
+| [Jan](#jan) | You want an open-source app | Windows, macOS, Linux |
+| [Ollama](#ollama) | You want one short command | Windows, macOS, Linux |
+| [llama.cpp](#llamacpp) | You want full control | Windows, macOS, Linux |
+| [KoboldCpp](#koboldcpp) | You want one file and no installation | Windows, macOS, Linux |
+| [MLX LM](#mlx-lm) | You have a Mac with Apple Silicon | macOS |
+| [vLLM](#vllm) | You serve many users from a GPU server | Linux |
+
+**File types:** LM Studio, Jan, llama.cpp and KoboldCpp use **GGUF** files. If a model's Hugging Face page has no GGUF file, look for a separate GGUF page from the same maker. Very new models may need the latest version of your app.
+
+### LM Studio
+
+1. Download it from [lmstudio.ai/download](https://lmstudio.ai/download) and install it.
+2. Open the **Discover** tab and search for a model, for example `gemma 4 12b`.
+3. Download a version smaller than your GPU memory.
+4. Open the **Chat** tab, select the model in the model loader, and start chatting.
+
+### Jan
+
+1. Download it from [jan.ai/download](https://jan.ai/download) and install it.
+2. Open Jan. It downloads a default model on first launch.
+3. For another model, open **Hub** in the left sidebar, search, and click **Download**.
+4. Select the model in the chat's model selector and start chatting.
+
+### Ollama
+
+1. Download it from [ollama.com/download](https://ollama.com/download) and install it.
+2. Open a terminal.
+3. Run a model. The first run downloads it:
+
+   ```shell
+   ollama run gemma4:12b
+   ```
+
+4. Type your message. Type `/bye` to exit.
+
+For another model, open its Ollama link in this guide and use the name shown there.
+
+### llama.cpp
+
+1. Install it.
+
+   Windows:
+
+   ```shell
+   winget install llama.cpp
+   ```
+
+   macOS or Linux, with Homebrew:
+
+   ```shell
+   brew install llama.cpp
+   ```
+
+2. Open a new terminal and start a model. This one is a 7 GB file from Google:
+
+   ```shell
+   llama-server -hf google/gemma-4-12B-it-qat-q4_0-gguf
+   ```
+
+3. Open the address shown in the terminal and start chatting. The current default is `http://localhost:9931`.
+
+### KoboldCpp
+
+1. Download the file for your system from the [official releases page](https://github.com/LostRuins/koboldcpp/releases/latest). On Windows, choose `koboldcpp.exe`, or `koboldcpp-nocuda.exe` if you do not have an NVIDIA GPU.
+2. Download a GGUF model, for example [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/tree/main).
+3. Open KoboldCpp, select the model in **GGUF Text Model**, and launch.
+4. Open `http://localhost:5001` in your browser.
+
+Use only the GitHub page above. The KoboldCpp project warns that `koboldcpp.com` and `koboldcpp.cc` are fake sites.
+
+### MLX LM
+
+1. Install Python, then run:
+
+   ```shell
+   pip install mlx-lm
+   ```
+
+2. Start a chat. This model is a 4.6 GB community conversion of Qwen3 8B:
+
+   ```shell
+   mlx_lm.chat --model mlx-community/Qwen3-8B-4bit
+   ```
+
+### vLLM
+
+1. On Linux with an NVIDIA GPU, install [uv](https://docs.astral.sh/uv/).
+2. Create an environment and install vLLM:
+
+   ```shell
+   uv venv --python 3.12 --seed
+   source .venv/bin/activate
+   uv pip install vllm --torch-backend=auto
+   ```
+
+3. Start the server:
+
+   ```shell
+   vllm serve openai/gpt-oss-20b
+   ```
+
+4. Connect your app to the OpenAI-compatible API at `http://localhost:8000/v1`.
+
+---
 
 <sub>Logos come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). They are trademarks of their owners, who do not endorse this guide.</sub>
