@@ -4,7 +4,7 @@
 
 <p align="center">Open-weight AI models you can run on your own computer, with what each one is best for, the GPU it fits, and where to download it.</p>
 
-<p align="center"><b><a href="#pick-by-gpu">Pick by GPU</a></b> · <a href="#coding">Coding</a> · <a href="#chat-and-general-use">Chat and general use</a> · <a href="#agents-and-tool-use">Agents and tool use</a> · <a href="#reasoning-and-math">Reasoning and math</a> · <a href="#vision">Vision</a> · <a href="#ocr-and-documents">OCR and documents</a> · <a href="#small-devices">Small devices</a> · <a href="#translation">Translation</a> · <a href="#rag-and-embeddings">RAG and embeddings</a> · <a href="#speech">Speech</a> · <a href="#medical-research">Medical research</a> · <a href="#open-research">Open research</a> · <a href="#how-to-run-a-model">How to run</a> · <a href="#server-class-models">Server-class</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#tools-to-run-them">Tools</a></p>
+<p align="center"><b><a href="#pick-by-gpu">Pick by GPU</a></b> · <a href="#coding">Coding</a> · <a href="#chat-and-general-use">Chat and general use</a> · <a href="#agents-and-tool-use">Agents and tool use</a> · <a href="#reasoning-and-math">Reasoning and math</a> · <a href="#vision">Vision</a> · <a href="#ocr-and-documents">OCR and documents</a> · <a href="#small-devices">Small devices</a> · <a href="#translation">Translation</a> · <a href="#rag-and-embeddings">RAG and embeddings</a> · <a href="#speech">Speech</a> · <a href="#medical-research">Medical research</a> · <a href="#open-research">Open research</a> · <a href="#uncensored-models">Uncensored</a> · <a href="#how-to-run-a-model">How to run</a> · <a href="#server-class-models">Server-class</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#tools-to-run-them">Tools</a></p>
 
 <p align="center"><sub>Last checked: 2026-12-30</sub></p>
 
@@ -28,7 +28,7 @@ Find your GPU memory, pick a model, then follow [How to run a model](#how-to-run
 
 **How the GPU fit works:** it is an estimate from the download size, plus some room for context. Long contexts need more memory. A smaller GPU can still run many of these in Ollama, LM Studio, Jan, llama.cpp or KoboldCpp, but part of the model moves to the CPU and it gets slower. AMD cards with the same memory also work where your tool supports them. On a Mac, use unified memory and leave some for macOS.
 
-**About the downloads:** every link goes to the Ollama library or to the model maker's own Hugging Face page. Sizes are for the Ollama version when there is one, and for the Hugging Face files otherwise. For model families, the Hugging Face link opens one size. The maker's page lists the rest.
+**About the downloads:** links go to the Ollama library or to the model maker's own Hugging Face page. The one exception is [Uncensored models](#uncensored-models), which come from community uploaders. Sizes are for the Ollama version when there is one, and for the Hugging Face files otherwise. For model families, the Hugging Face link opens one size. The maker's page lists the rest.
 
 ## How to run a model
 
@@ -155,6 +155,7 @@ Use only the GitHub page above. The KoboldCpp project warns that `koboldcpp.com`
 | **Devstral Small 2 24B**<br>Mistral | Multi-file edits | 15&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Ollama](https://ollama.com/library/devstral-small-2)<br>[Hugging&nbsp;Face](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) | Apache 2.0 |
 | **Ornith 1.5**<br>Ornith AI | One coding family across several sizes | 9B:&nbsp;6.6&nbsp;GB<br>35B:&nbsp;23&nbsp;GB<br>122B:&nbsp;77&nbsp;GB | 9B:&nbsp;**8&nbsp;GB**<br>35B:&nbsp;**32&nbsp;GB**<br>122B:&nbsp;**96&nbsp;GB** | [Ollama](https://ollama.com/library/ornith-1.5)<br>[Hugging&nbsp;Face](https://huggingface.co/ornith-ai/Ornith-1.5-9B) | MIT |
 | **MiMo-V2.6 9B**<br>Xiaomi | Coding on small GPUs | Q4_K_M:&nbsp;6.6&nbsp;GB<br>Default:&nbsp;8.7&nbsp;GB | Q4_K_M:&nbsp;**8&nbsp;GB**<br>Default:&nbsp;**12&nbsp;GB** | [Ollama](https://ollama.com/library/mimo-v2.6)<br>[Hugging&nbsp;Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B) | MIT |
+| **GLM-4.7-Flash**<br>Z.ai | Coding and tool use on one GPU | 19&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Ollama](https://ollama.com/library/glm-4.7-flash)<br>[Hugging&nbsp;Face](https://huggingface.co/zai-org/GLM-4.7-Flash) | MIT |
 
 ## Chat and general use
 
@@ -166,6 +167,7 @@ Use only the GitHub page above. The KoboldCpp project warns that `koboldcpp.com`
 | **Qwen3.5**<br>Alibaba | Finding a size that fits your machine | 4B:&nbsp;4&nbsp;GB<br>9B:&nbsp;7.6&nbsp;GB<br>27B:&nbsp;20&nbsp;GB<br>35B:&nbsp;22&nbsp;GB | 4B:&nbsp;**8&nbsp;GB**<br>9B:&nbsp;**12&nbsp;GB**<br>27B:&nbsp;**24&nbsp;GB**<br>35B:&nbsp;**32&nbsp;GB** | [Ollama](https://ollama.com/library/qwen3.5)<br>[Hugging&nbsp;Face](https://huggingface.co/Qwen/Qwen3.5-9B) | Apache 2.0 |
 | **Ministral 3**<br>Mistral | Light assistant with 256K context | 3B:&nbsp;3&nbsp;GB<br>8B:&nbsp;6&nbsp;GB<br>14B:&nbsp;9.1&nbsp;GB | 3B:&nbsp;**4&nbsp;GB**<br>8B:&nbsp;**8&nbsp;GB**<br>14B:&nbsp;**12&nbsp;GB** | [Ollama](https://ollama.com/library/ministral-3)<br>[Hugging&nbsp;Face](https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512) | Apache 2.0 |
 | **Llama 3.1 8B**<br>Meta | Older, but widely supported for fine-tuning | 4.9&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Ollama](https://ollama.com/library/llama3.1)<br>[Hugging&nbsp;Face](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) | Llama 3.1 |
+| **MiniCPM5 15B-A2.5B (Q4_K_M)**<br>OpenBMB | Fast chat, only 2.5B active parameters | 9.1&nbsp;GB | **12&nbsp;GB**<br>RTX&nbsp;3060&nbsp;12GB | [Hugging&nbsp;Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) | Apache 2.0 |
 
 ## Agents and tool use
 
@@ -214,6 +216,8 @@ Use only the GitHub page above. The KoboldCpp project warns that `koboldcpp.com`
 | **MiniCPM5 2B (Q4_K_M)**<br>OpenBMB | Compact text model | 1.6&nbsp;GB | **4&nbsp;GB**<br>GTX&nbsp;1650 | [Hugging&nbsp;Face](https://huggingface.co/openbmb/MiniCPM5-2B-GGUF) | Apache 2.0 |
 | **Granite 4.0 H 350M**<br>IBM | Simple extraction and routing | 366&nbsp;MB | **4&nbsp;GB**<br>GTX&nbsp;1650 | [Ollama](https://ollama.com/library/granite4)<br>[Hugging&nbsp;Face](https://huggingface.co/ibm-granite/granite-4.0-h-350m) | Apache 2.0 |
 | **Llama 3.2**<br>Meta | Older, but widely supported | 1B:&nbsp;1.3&nbsp;GB<br>3B:&nbsp;2&nbsp;GB | 1B,&nbsp;3B:&nbsp;**4&nbsp;GB** | [Ollama](https://ollama.com/library/llama3.2)<br>[Hugging&nbsp;Face](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) | Llama 3.2 |
+| **LFM2.5 8B-A1B**<br>Liquid AI | On-device assistant and tool use | 5.2&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Ollama](https://ollama.com/library/lfm2.5)<br>[Hugging&nbsp;Face](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) | LFM 1.0 |
+| **Phi-4 mini**<br>Microsoft | Light chat and simple logic; older | 2.5&nbsp;GB | **4&nbsp;GB**<br>GTX&nbsp;1650 | [Ollama](https://ollama.com/library/phi4-mini)<br>[Hugging&nbsp;Face](https://huggingface.co/microsoft/Phi-4-mini-instruct) | MIT |
 
 ## Translation
 
@@ -261,6 +265,41 @@ Do not use a local model as a substitute for a doctor.
 | **Olmo 3**<br>Ai2 | Studying how a model was trained | 7B:&nbsp;4.5&nbsp;GB<br>32B:&nbsp;19&nbsp;GB | 7B:&nbsp;**8&nbsp;GB**<br>32B:&nbsp;**24&nbsp;GB** | [Ollama](https://ollama.com/library/olmo-3)<br>[Hugging&nbsp;Face](https://huggingface.co/allenai/Olmo-3-7B-Think) | Apache 2.0 |
 | **SmolLM3 3B**<br>Hugging Face | Learning and fine-tuning experiments | 6.2&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Hugging&nbsp;Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B) | Apache 2.0 |
 
+## Uncensored models
+
+These models refuse far fewer requests. Most are community edits of the official models above, made by training or by removing the refusal behavior ("abliterated" or "heretic"). They suit fiction, security research and topics that normal models refuse too easily.
+
+| Model | Best for | Size | Best-fit GPU | Download | License |
+| --- | --- | --- | --- | --- | --- |
+| **Qwen3.5 4B Uncensored**<br>HauhauCS | Entry-level GPUs | 2.7&nbsp;GB | **4&nbsp;GB**<br>GTX&nbsp;1650 | [Hugging&nbsp;Face](https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive) | Apache 2.0 |
+| **Dolphin 3.0 8B**<br>Dolphin | Easy start, custom system prompts; older | 4.9&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Ollama](https://ollama.com/library/dolphin3)<br>[Hugging&nbsp;Face](https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B-GGUF) | Llama 3.1 |
+| **Gemma 4 E4B Uncensored**<br>HauhauCS | Chat with image input | 5.3&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Hugging&nbsp;Face](https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive) | Gemma |
+| **Qwen3.5 9B Uncensored**<br>HauhauCS | Best all-round pick for 8 GB | 5.6&nbsp;GB | **8&nbsp;GB**<br>RTX&nbsp;4060 | [Hugging&nbsp;Face](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive) | Apache 2.0 |
+| **Gemma 4 12B Uncensored**<br>HauhauCS | Chat and creative writing | 7.4&nbsp;GB | **12&nbsp;GB**<br>RTX&nbsp;3060&nbsp;12GB | [Hugging&nbsp;Face](https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced) | Gemma |
+| **gpt-oss 20B Heretic (IQ4_NL)**<br>p-e-w, GGUF by bartowski | Reasoning on 16 GB | 11.6&nbsp;GB | **16&nbsp;GB**<br>RTX&nbsp;4060&nbsp;Ti&nbsp;16GB | [Hugging&nbsp;Face](https://huggingface.co/bartowski/p-e-w_gpt-oss-20b-heretic-GGUF) | Apache 2.0 |
+| **Dolphin Mistral 24B Venice**<br>Dolphin and Venice.ai, GGUF by bartowski | Following your own system prompt | 14.3&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Hugging&nbsp;Face](https://huggingface.co/bartowski/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF) | Apache 2.0 |
+| **LFM2.5 24B-A2B Uncensored**<br>AtomicChat | Speed, only 2B active parameters | 15.4&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Hugging&nbsp;Face](https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF) | LFM 1.0 |
+| **Qwen3.8 27B Uncensored**<br>JonathanColetti | Best all-round pick for 24 GB | 16.8&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Hugging&nbsp;Face](https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF) | Apache 2.0 |
+| **Muse Glimmer 1.5 30B Uncensored**<br>AtomicChat | Coding and agents; its maker calls it experimental | 16.9&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Hugging&nbsp;Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) | Apache 2.0 |
+| **Gemma 4 31B ARA Heretic**<br>richardyoung, GGUF by mradermacher | Long-form writing | 18.7&nbsp;GB | **24&nbsp;GB**<br>RTX&nbsp;3090 /<br>4090 | [Hugging&nbsp;Face](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF) | Apache 2.0 |
+| **Hermes 4.3 36B**<br>Nous Research | Steerable assistant; less restricted, not fully uncensored | 21.8&nbsp;GB | **32&nbsp;GB**<br>RTX&nbsp;5090 | [Hugging&nbsp;Face](https://huggingface.co/NousResearch/Hermes-4.3-36B-GGUF) | Apache 2.0 |
+| **Qwen4 35B-A3B Uncensored**<br>AtomicChat | Long context and multi-step work | 38.6&nbsp;GB | **48&nbsp;GB**<br>2x&nbsp;RTX&nbsp;3090 | [Hugging&nbsp;Face](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) | Apache 2.0 |
+
+Sizes are for the Q4_K_M file unless the name says otherwise. Image input needs an extra `mmproj` file from the same page.
+
+**How to run them:** follow the steps for [LM Studio](#lm-studio), [llama.cpp](#llamacpp) or [KoboldCpp](#koboldcpp). For example:
+
+```shell
+llama-server -hf HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive:Q4_K_M
+```
+
+**Before you use one:**
+
+- The links go to the community uploaders, not to Alibaba, Google, Meta or OpenAI. Those companies do not support these versions.
+- Uncensored does not mean more accurate. The model can give false or dangerous answers with confidence, and an edit can reduce quality.
+- You are responsible for what you make with it. The law and the original license still apply.
+- Do not put one in a public app or give it to children without your own safety filter.
+
 ## Server-class models
 
 Too large for a normal PC. The GPU column is the smallest common setup that holds the files with some room left.
@@ -275,6 +314,8 @@ Too large for a normal PC. The GPU column is the smallest common setup that hold
 | **Mistral 5 Flash Preview**<br>Mistral | Self-hosted company agents | 258&nbsp;GB | **4x&nbsp;H100 80GB** | [Hugging&nbsp;Face](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) | Mistral 5 Ecosystem |
 | **Hy4.1 flash (INT4)**<br>Tencent | Office work and frontend development | 215&nbsp;GB | **4x&nbsp;H100 80GB** | [Hugging&nbsp;Face](https://huggingface.co/tencent/Hy4.1-flash-INT4) | Tencent Hy |
 | **Ergo**<br>Amazon | Software engineering | 626&nbsp;GB | **8x&nbsp;H200 141GB** | [Hugging&nbsp;Face](https://huggingface.co/Amazon-FMR/Ergo) | Amazon Ergo |
+| **MiMo-V2.6-Flash-RL**<br>Xiaomi | Coding and agents under a permissive license | 178&nbsp;GB | **4x&nbsp;H100 80GB** | [Hugging&nbsp;Face](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL) | MIT |
+| **MiniMax-M3.1-Flash**<br>MiniMax | Multimodal agents | 252&nbsp;GB | **4x&nbsp;H100 80GB** | [Hugging&nbsp;Face](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) | MiniMax Community |
 
 ## Benchmarks
 
