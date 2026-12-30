@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="Local LLM Guide: the right model for your GPU">
+  <rect width="1200" height="260" rx="16" fill="#10201c"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="132" font-size="68" font-weight="700" fill="#f4f7f5">Local LLM Guide</text>
+    <text x="66" y="184" font-size="28" fill="#a9c4ba">The right model for your GPU</text>
+  </g>
+  <g fill="none" stroke="#5fd0a5" stroke-width="5" stroke-linecap="round">
+    <rect x="960" y="70" width="120" height="120" rx="12"/>
+    <rect x="994" y="104" width="52" height="52" rx="6" fill="#5fd0a5"/>
+    <path d="M984 48v22M1020 48v22M1056 48v22M984 190v22M1020 190v22M1056 190v22M938 94h22M938 130h22M938 166h22M1080 94h22M1080 130h22M1080 166h22"/>
+  </g>
+</svg>
